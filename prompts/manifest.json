@@ -1,19 +1,4 @@
-
 [
-  {
-    "title": "AI Educational YouTube Thumbnail",
-    "category": "YouTube Thumbnail • Education",
-    "description": "নিজের ছবি ও বিষয়ের তথ্য দিয়ে শিক্ষামূলক YouTube Thumbnail তৈরি করুন।",
-    "file": "education-thumbnail.html",
-    "image": "assets/file_00000000f4a48211bbe0f733f3ba29fa.png"
-  },
-  {
-    "title": "1980s Retro Portrait",
-    "category": "Instagram Photo Editing • Retro",
-    "description": "নিজের ছবিকে vintage retro স্টাইলে রূপান্তর করুন।",
-    "file": "1980s-retro-portrait.html",
-    "image": "prompts/1980s-retro-portrait.png"
-  },
   {
     "title": "Cinematic Movie Poster",
     "category": "Instagram Photo Editing • Cinematic",
@@ -22,17 +7,10 @@
     "image": "prompts/cinematic-movie-poster.png"
   },
   {
-    "title": "2026 Goodbye | 2027 New Beginning",
-    "category": "AI Photo Editing • New Year",
-    "description": "2026 Goodbye ও 2027 New Beginning থিমে Boy এবং Girl—দুটি আলাদা AI Photo Editing Prompt।",
-    "file": "new-year-2026-2027.html",
-    "image": "prompts/new-year-2026-2027.png"
-  },
-  {
     "title": "Before & After Background Editing",
     "category": "AI Photo Editing • Background",
     "description": "নিজের ছবির Background পরিবর্তন করে সুন্দর Before & After ডিজাইন তৈরি করুন।",
-    "file": "before-after-background.html",
+    "file": "prompts/before-after-background.html",
     "image": "assets/prompt-showcase-before-after.png"
   }
 ]
