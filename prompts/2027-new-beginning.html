@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 New Beginning | ZRX SAMRAT Edit Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#100e1c;color:#fff;font-family:Arial,sans-serif;line-height:1.7}
+main{max-width:720px;margin:auto}
+h1{color:#ffc857}
+.panel{background:#201b32;border:1px solid #55436f;border-radius:16px;padding:18px;margin:18px 0}
+img{width:100%;height:auto;border-radius:12px;display:block}
+textarea{width:100%;min-height:460px;padding:14px;border-radius:10px;background:#100e1c;color:white;font-size:15px;line-height:1.6}
+button,.back{display:inline-block;padding:12px 18px;margin-top:12px;border:0;border-radius:9px;background:#ffc857;color:#20152b;font-size:16px;font-weight:bold;text-decoration:none;cursor:pointer}
+#status{color:#b8f7c5}
+</style>
+</head>
+<body>
+<main>
+<h1>2027 New Beginning</h1>
+<p>নিজের ছবি দিয়ে সমুদ্রের সূর্যাস্তের ব্যাকগ্রাউন্ডে Cinematic New Year 2027 Poster তৈরি করুন।</p>
+
+<section class="panel">
+<h2>Example Image</h2>
+<img src="2027-New-Beginning.png" alt="2027 New Beginning Poster">
+</section>
+
+<section class="panel">
+<h2>AI Photo Editing Prompt</h2>
+<textarea id="prompt" readonly>Use the uploaded photo as the main subject and create a premium, realistic cinematic New Year 2027 portrait poster.
+
+SCENE:
+Place the person seated naturally on the blue wooden deck of a beautiful boat with red trim, floating in the middle of the sea. Show a golden-orange sunset near the ocean horizon, gentle waves, distant boats, dramatic clouds and a few birds.
+
+SUBJECT:
+Preserve the uploaded person's exact identity, facial features, hairstyle and natural skin texture. Keep the face unchanged. Outfit: white shirt, black trousers and white sneakers.
+
+TYPOGRAPHY:
+Add large, bold and readable text:
+“365/365”
+“2027”
+“A NEW BEGINNING”
+
+On the right side add:
+“Dream Bigger... Achieve More...”
+
+STYLE:
+Use warm golden-hour lighting, cinematic blue-and-orange color grading, realistic shadows, natural water reflections and professional photo compositing.
+
+OUTPUT:
+High-resolution 4K, vertical 3:4 cinematic poster.
+
+IMPORTANT:
+Do not change the person's face or identity. Do not add extra people, social-media icons, watermarks or unrelated logos. Keep all requested text correctly spelled and readable.</textarea>
+<button onclick="copyPrompt()">Copy Prompt</button>
+<p id="status" aria-live="polite"></p>
+</section>
+
+<a class="back" href="../index.html">← Back to Home</a>
+</main>
+
+<script>
+function copyPrompt(){
+const field=document.getElementById("prompt");
+const status=document.getElementById("status");
+field.select();
+field.setSelectionRange(0,field.value.length);
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(field.value)
+.then(()=>status.textContent="Prompt copied!")
+.catch(()=>fallbackCopy(status));
+}else{fallbackCopy(status);}
+}
+function fallbackCopy(status){
+try{
+status.textContent=document.execCommand("copy")?"Prompt copied!":"লেখাটি সিলেক্ট করে Copy করো।";
+}catch(error){status.textContent="লেখাটি সিলেক্ট করে Copy করো।";}
+}
+</script>
+</body>
+</html>
