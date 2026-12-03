@@ -1,11 +1,10 @@
-
 [
   {
-    "title": "2027 New Beginning",
-    "category": "AI Photo Editing • New Year",
-    "description": "নিজের ছবি দিয়ে সমুদ্রের সূর্যাস্তের ব্যাকগ্রাউন্ডে Cinematic New Year 2027 Poster তৈরি করুন।",
-    "file": "2027-new-beginning.html",
-    "image": "prompts/2027-New-Beginning.png"
+    "title": "Before & After Background Editing",
+    "category": "AI Photo Editing • Background",
+    "description": "নিজের ছবির Background পরিবর্তন করে সুন্দর Before & After ডিজাইন তৈরি করুন।",
+    "file": "prompts/before-after-background.html",
+    "image": "assets/prompt-showcase-before-after.png"
   },
   {
     "title": "Cinematic Movie Poster",
@@ -15,10 +14,10 @@
     "image": "prompts/cinematic-movie-poster.png"
   },
   {
-    "title": "Before & After Background Editing",
-    "category": "AI Photo Editing • Background",
-    "description": "নিজের ছবির Background পরিবর্তন করে সুন্দর Before & After ডিজাইন তৈরি করুন।",
-    "file": "before-after-background.html",
-    "image": "assets/prompt-showcase-before-after.png"
+    "title": "2027 New Beginning",
+    "category": "AI Photo Editing • New Year",
+    "description": "নিজের ছবি দিয়ে সমুদ্রের সূর্যাস্তের ব্যাকগ্রাউন্ডে Cinematic New Year 2027 Poster তৈরি করুন।",
+    "file": "2027-new-beginning.html",
+    "image": "prompts/2027-New-Beginning.png"
   }
 ]
