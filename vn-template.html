@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VN Template | ZRX SAMRAT Edit Zone</title>
+<link rel="stylesheet" href="./style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+.vn-detail{max-width:850px;margin:auto;padding:30px 5% 45px}
+.vn-detail-card{background:#061321;border:1px solid #6b5430;border-radius:15px;padding:16px;box-shadow:0 12px 30px #0006}
+.vn-detail h1{color:var(--gold);font-size:24px;text-align:center;margin:0 0 16px}
+.vn-preview{display:block;width:100%;max-height:520px;object-fit:contain;background:#02080e;border-radius:10px}
+.vn-steps{margin-top:20px;padding:18px 20px;background:#091827;border:1px solid #1d3347;border-radius:11px}
+.vn-steps h2{color:var(--gold);font-size:20px;margin:0 0 12px}
+.vn-steps ol{padding-left:24px;margin:0}
+.vn-steps li{font-size:15px;line-height:1.8;color:#e8edf3;padding:3px 0}
+.vn-qr-wrap{margin:22px auto 4px;text-align:center}
+.vn-qr-wrap h2{color:var(--gold);font-size:18px;margin:0 0 10px}
+.vn-qr-link{display:inline-block;padding:10px;background:#fff;border-radius:10px;max-width:190px}
+.vn-qr{display:block;width:160px;height:160px;object-fit:contain}
+.vn-back{display:inline-block;color:var(--gold);font-size:13px;font-weight:800;margin-bottom:15px}
+.vn-status{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:520px){.vn-detail{padding:22px 4%}.vn-detail-card{padding:11px}.vn-detail h1{font-size:20px}.vn-steps{padding:15px}.vn-steps h2{font-size:18px}.vn-steps li{font-size:14px}.vn-qr{width:145px;height:145px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="./index.html"><img src="./logo.jpg" alt="ZRX SAMRAT Logo"><div><strong>ZRX SAMRAT</strong><small>Edit Zone</small></div></a>
+  <a class="home-link" href="./all-vn.html">← All VN</a>
+</header>
+<main class="vn-detail">
+  <a class="vn-back" href="./all-vn.html">← Back to All VN Templates</a>
+  <div id="vn-detail-content" class="vn-detail-card"><p class="vn-status">Loading VN template...</p></div>
+</main>
+<footer><div class="footer-brand"><span>ZRX SAMRAT <b>Edit Zone</b></span><small>Dream × Edit × Grow</small></div><p>Creative Minds • Better Edits • Bigger Dreams</p></footer>
+<script>
+async function loadVNDetail() {
+  const box = document.getElementById('vn-detail-content');
+  const title = new URLSearchParams(location.search).get('template');
+  if (!title) { box.innerHTML = '<p class="vn-status">Template not selected. Please return to All VN Templates.</p>'; return; }
+  try {
+    const owner = 'samratsaho2010qq-arch', repo = 'ZRX-SAMRAT-edit-Zone-';
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/assets/vn?ref=main`, {headers:{Accept:'application/vnd.github+json'}});
+    if (!response.ok) throw new Error('VN folder unavailable');
+    const files = await response.json();
+    let preview = null, qr = null;
+    files.filter(file => file.type === 'file' && /\.(png|jpe?g|webp|gif)$/i.test(file.name)).forEach(file => {
+      const base = file.name.replace(/\.[^.]+$/, '');
+      const isPreview = /[-_]preview$/i.test(base), isQR = /[-_]qr$/i.test(base);
+      const baseTitle = base.replace(/[-_](preview|qr)$/i, '').toLowerCase();
+      if (baseTitle === title.toLowerCase()) {
+        if (isPreview) preview = file;
+        else if (isQR || !isPreview) qr = file;
+      }
+    });
+    if (!preview || !qr) { box.innerHTML = '<p class="vn-status">The preview image or QR code for this template is missing. Please check the files in assets/vn.</p>'; return; }
+    document.title = title.replace(/[-_]/g,' ') + ' | VN Template';
+    box.innerHTML = '';
+    const heading = document.createElement('h1'); heading.textContent = title.replace(/[-_]/g,' ') || 'VN Template';
+    const previewImage = document.createElement('img'); previewImage.className = 'vn-preview'; previewImage.src = preview.download_url; previewImage.alt = title + ' VN Template Preview';
+    const steps = document.createElement('section'); steps.className = 'vn-steps';
+    const stepsTitle = document.createElement('h2'); stepsTitle.textContent = 'How to Create Your Video Using VN Template';
+    const list = document.createElement('ol');
+    [
+      'Open the VN Video Editor App on your phone.',
+      'Scan the VN QR Code given below.',
+      'Open the template in VN Video Editor.',
+      'Select your photos or video clips and replace the sample media.',
+      'Check your video and make any changes if needed.',
+      'Tap Export and save your finished video to your gallery.'
+    ].forEach(text => { const li = document.createElement('li'); li.textContent = text; list.appendChild(li); });
+    const finish = document.createElement('p'); finish.textContent = 'That’s it! Your video is ready to share.'; finish.style.cssText = 'color:#ffd27a;font-weight:800;margin:12px 0 0;';
+    steps.append(stepsTitle, list, finish);
+    const qrWrap = document.createElement('section'); qrWrap.className = 'vn-qr-wrap';
+    const qrTitle = document.createElement('h2'); qrTitle.textContent = 'VN QR CODE';
+    const qrLink = document.createElement('a'); qrLink.className = 'vn-qr-link'; qrLink.href = qr.download_url; qrLink.target = '_blank'; qrLink.rel = 'noopener';
+    const qrImage = document.createElement('img'); qrImage.className = 'vn-qr'; qrImage.src = qr.download_url; qrImage.alt = title + ' VN QR Code';
+    qrLink.appendChild(qrImage); qrWrap.append(qrTitle, qrLink);
+    box.append(heading, previewImage, steps, qrWrap);
+  } catch(error) {
+    console.error('VN Detail Error:', error);
+    box.innerHTML = '<p class="vn-status">VN template could not be loaded. Please try again later.</p>';
+  }
+}
+loadVNDetail();
+</script>
+</body>
+</html>
