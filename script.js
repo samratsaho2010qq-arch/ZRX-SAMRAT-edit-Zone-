@@ -1,3 +1,4 @@
+
 // =====================================
 // ZRX SAMRAT Edit Zone - script.js
 // Homepage: Latest 2 VN + Latest 3 Others
@@ -214,6 +215,7 @@ async function loadPromptGallery() {
 
 
 // 5. Photo Editing Codes - Latest 3
+// Newest GitHub upload/commit appears first.
 async function loadPhotoCodesGallery() {
   const box = document.getElementById('home-codes');
   if (!box) return;
@@ -236,22 +238,59 @@ async function loadPhotoCodesGallery() {
 
     const files = await response.json();
 
-    const images = files
-      .filter(file =>
-        file.type === 'file' &&
-        /\.(png|jpe?g|webp|gif)$/i.test(file.name)
-      )
-      .sort((a, b) => b.name.localeCompare(a.name))
-      .slice(0, 3);
+    const images = files.filter(file =>
+      file.type === 'file' &&
+      /\.(png|jpe?g|webp|gif)$/i.test(file.name)
+    );
+
+    // Get the latest commit date for each image.
+    await Promise.all(images.map(async file => {
+      try {
+        const commitURL =
+          `https://api.github.com/repos/${owner}/${repo}/commits?path=${encodeURIComponent(file.path)}&per_page=1`;
+
+        const commitResponse = await fetch(commitURL, {
+          headers: {
+            Accept: 'application/vnd.github+json'
+          }
+        });
+
+        if (!commitResponse.ok) {
+          file.uploadedAt = '';
+          return;
+        }
+
+        const commits = await commitResponse.json();
+
+        file.uploadedAt =
+          commits[0]?.commit?.committer?.date ||
+          commits[0]?.commit?.author?.date ||
+          '';
+
+      } catch (error) {
+        file.uploadedAt = '';
+      }
+    }));
+
+    // Newest commit first. Filename is used if dates are equal or unavailable.
+    images.sort((a, b) => {
+      const dateA = Date.parse(a.uploadedAt) || 0;
+      const dateB = Date.parse(b.uploadedAt) || 0;
+
+      return dateB - dateA ||
+        b.name.localeCompare(a.name);
+    });
+
+    const latestImages = images.slice(0, 3);
 
     box.innerHTML = '';
 
-    if (images.length === 0) {
+    if (latestImages.length === 0) {
       box.textContent = 'No photo codes uploaded yet.';
       return;
     }
 
-    images.forEach(file => {
+    latestImages.forEach(file => {
       const filename = file.name.replace(/\.[^.]+$/, '');
       const codeName = '/' + filename.toUpperCase();
 
@@ -311,7 +350,8 @@ async function loadPhotoCodesGallery() {
 }
 
 
-// 6. VN Templates - Latest 2 (Preview only; QR appears on details page)
+// 6. VN Templates - Latest 2
+// Preview only; QR appears on details page.
 async function loadVNImages() {
   const box = document.getElementById('vn-gallery');
   if (!box) return;
@@ -321,24 +361,33 @@ async function loadVNImages() {
   const folder = 'assets/vn';
 
   try {
-    const apiURL = `https://api.github.com/repos/${owner}/${repo}/contents/${folder}?ref=main`;
+    const apiURL =
+      `https://api.github.com/repos/${owner}/${repo}/contents/${folder}?ref=main`;
+
     const response = await fetch(apiURL, {
-      headers: { Accept: 'application/vnd.github+json' }
+      headers: {
+        Accept: 'application/vnd.github+json'
+      }
     });
+
     if (!response.ok) throw new Error('VN folder unavailable');
 
     const files = await response.json();
+
     const imageFiles = files.filter(file =>
-      file.type === 'file' && /\.(png|jpe?g|webp|gif)$/i.test(file.name)
+      file.type === 'file' &&
+      /\.(png|jpe?g|webp|gif)$/i.test(file.name)
     );
 
     box.innerHTML = '';
+
     if (imageFiles.length === 0) {
       box.textContent = 'No VN templates uploaded yet.';
       return;
     }
 
     const groups = {};
+
     imageFiles.forEach(file => {
       const originalName = file.name.replace(/\.[^.]+$/, '');
       const isPreview = /[-_]preview$/i.test(originalName);
@@ -346,7 +395,14 @@ async function loadVNImages() {
       const title = originalName.replace(/[-_](preview|qr)$/i, '');
       const key = title.toLowerCase();
 
-      if (!groups[key]) groups[key] = { title, preview: null, qr: null };
+      if (!groups[key]) {
+        groups[key] = {
+          title,
+          preview: null,
+          qr: null
+        };
+      }
+
       if (isPreview) groups[key].preview = file;
       else if (isQR) groups[key].qr = file;
       else groups[key].qr = file;
@@ -354,26 +410,40 @@ async function loadVNImages() {
 
     const items = Object.values(groups).filter(item => item.preview);
 
-    // Use the latest commit date of each preview image to identify newest uploads.
+    // Find latest commit date for each preview image.
     await Promise.all(items.map(async item => {
       try {
-        const url = `https://api.github.com/repos/${owner}/${repo}/commits?path=${encodeURIComponent(item.preview.path)}&per_page=1`;
-        const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+        const url =
+          `https://api.github.com/repos/${owner}/${repo}/commits?path=${encodeURIComponent(item.preview.path)}&per_page=1`;
+
+        const res = await fetch(url, {
+          headers: {
+            Accept: 'application/vnd.github+json'
+          }
+        });
+
         const commits = res.ok ? await res.json() : [];
-        item.uploadedAt = commits[0]?.commit?.committer?.date ||
-                          commits[0]?.commit?.author?.date || '';
-      } catch (e) {
+
+        item.uploadedAt =
+          commits[0]?.commit?.committer?.date ||
+          commits[0]?.commit?.author?.date ||
+          '';
+
+      } catch (error) {
         item.uploadedAt = '';
       }
     }));
 
     items.sort((a, b) => {
-      const aDate = Date.parse(a.uploadedAt) || 0;
-      const bDate = Date.parse(b.uploadedAt) || 0;
-      return bDate - aDate || b.title.localeCompare(a.title);
+      const dateA = Date.parse(a.uploadedAt) || 0;
+      const dateB = Date.parse(b.uploadedAt) || 0;
+
+      return dateB - dateA ||
+        b.title.localeCompare(a.title);
     });
 
     const latestItems = items.slice(0, 2);
+
     if (latestItems.length === 0) {
       box.textContent = 'No VN preview images found. Add files ending with -preview.';
       return;
@@ -386,20 +456,35 @@ async function loadVNImages() {
 
       const link = document.createElement('a');
       link.className = 'vn-preview-link';
-      link.href = './vn-template.html?template=' + encodeURIComponent(item.title);
-      link.setAttribute('aria-label', 'Open ' + item.title + ' VN template details');
+      link.href =
+        './vn-template.html?template=' +
+        encodeURIComponent(item.title);
 
-      const img = makeImage(item.preview.download_url, item.title + ' VN Template Preview', '260px');
+      link.setAttribute(
+        'aria-label',
+        'Open ' + item.title + ' VN template details'
+      );
+
+      const img = makeImage(
+        item.preview.download_url,
+        item.title + ' VN Template Preview',
+        '260px'
+      );
+
       img.style.marginBottom = '0';
       link.appendChild(img);
 
       const title = document.createElement('h3');
-      title.textContent = item.title.replace(/[-_]/g, ' ') || 'VN Template';
-      title.style.cssText = 'text-align:center;margin:10px 0 2px;color:#ffd27a;font-size:17px;';
+      title.textContent =
+        item.title.replace(/[-_]/g, ' ') || 'VN Template';
+
+      title.style.cssText =
+        'text-align:center;margin:10px 0 2px;color:#ffd27a;font-size:17px;';
 
       card.append(link, title);
       box.appendChild(card);
     });
+
   } catch (error) {
     console.error('VN Gallery Error:', error);
     box.textContent = 'VN templates could not load.';
@@ -412,3 +497,4 @@ loadPhotoGallery();
 loadPromptGallery();
 loadPhotoCodesGallery();
 loadVNImages();
+        
