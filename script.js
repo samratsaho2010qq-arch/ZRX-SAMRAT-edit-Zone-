@@ -146,7 +146,7 @@ async function loadPhotoGallery() {
 }
 
 
-// 4. AI Photo Editing Prompts - Latest 3
+// 4. AI Photo Editing Prompts - Latest 2
 async function loadPromptGallery() {
   const box = document.getElementById('home-prompts');
   if (!box) return;
@@ -167,17 +167,18 @@ async function loadPromptGallery() {
       return;
     }
 
-    prompts.slice().reverse().slice(0, 3).forEach(prompt => {
+    prompts.slice().reverse().slice(0, 2).forEach(prompt => {
       if (!prompt || !prompt.title || !prompt.file) return;
 
       const card = makeCard();
+      card.classList.add('resource-card', 'prompt-resource-card');
 
       if (prompt.image) {
         card.appendChild(
           makeImage(
             imagePath(prompt.image, 'prompts/'),
             prompt.title,
-            '180px'
+            '260px'
           )
         );
       }
@@ -190,18 +191,9 @@ async function loadPromptGallery() {
 
       const link = document.createElement('a');
       link.href = './prompts/' + prompt.file;
-      link.textContent = 'Open Prompt →';
+      link.textContent = 'View Prompt & How to Use →';
+      link.className = 'resource-detail-link';
 
-      link.style.cssText = `
-        display:inline-block;
-        margin-top:10px;
-        padding:10px 14px;
-        background:#e8a64a;
-        color:#20152b;
-        border-radius:7px;
-        text-decoration:none;
-        font-weight:bold;
-      `;
 
       card.append(title, description, link);
       box.appendChild(card);
@@ -214,7 +206,7 @@ async function loadPromptGallery() {
 }
 
 
-// 5. Photo Editing Codes - Latest 3
+// 5. Photo Editing Codes - Latest 2
 // Newest GitHub upload/commit appears first.
 async function loadPhotoCodesGallery() {
   const box = document.getElementById('home-codes');
@@ -281,7 +273,7 @@ async function loadPhotoCodesGallery() {
         b.name.localeCompare(a.name);
     });
 
-    const latestImages = images.slice(0, 3);
+    const latestImages = images.slice(0, 2);
 
     box.innerHTML = '';
 
@@ -295,6 +287,7 @@ async function loadPhotoCodesGallery() {
       const codeName = '/' + filename.toUpperCase();
 
       const card = makeCard();
+      card.classList.add('resource-card', 'code-resource-card');
 
       const imageLink = document.createElement('a');
       imageLink.href = file.download_url;
@@ -491,6 +484,31 @@ async function loadVNImages() {
   }
 }
 
+
+
+// 8. Welcome Popup - show on every fresh website entry
+(function setupWelcomePopup() {
+  const modal = document.getElementById('welcome-modal');
+  const close = document.getElementById('welcome-close');
+  const enter = document.getElementById('welcome-enter');
+  if (!modal || !close || !enter) return;
+
+  function hideWelcome() {
+    modal.classList.add('welcome-hidden');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('welcome-open');
+  }
+
+  document.body.classList.add('welcome-open');
+  close.addEventListener('click', hideWelcome);
+  enter.addEventListener('click', hideWelcome);
+  modal.addEventListener('click', event => {
+    if (event.target === modal) hideWelcome();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !modal.classList.contains('welcome-hidden')) hideWelcome();
+  });
+})();
 
 // 7. Start Homepage Galleries
 loadPhotoGallery();

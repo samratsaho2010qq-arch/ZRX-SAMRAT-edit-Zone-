@@ -99,3 +99,41 @@ footer{background:#03050d;border-top:1px solid rgba(184,76,255,.35)}
 }
 /* Small-screen widths remain readable even when browser desktop mode is enabled. */
 @media(max-width:430px){.brand strong{font-size:13px}.brand small{font-size:11px}.tzone-top{font-size:10px;padding:8px 10px}.section-title h2{font-size:18px}.prompt-panel{padding:14px}.hero-buttons{grid-template-columns:1fr 1fr}.btn{font-size:11px;min-height:42px}.vn-heading{flex-wrap:wrap}.view-all{font-size:12px}}
+
+
+/* Welcome greeting popup */
+body.welcome-open{overflow:hidden}
+.welcome-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(1,4,12,.82);backdrop-filter:blur(9px);opacity:1;visibility:visible;transition:opacity .25s ease,visibility .25s ease}
+.welcome-modal.welcome-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-dialog{position:relative;width:min(100%,470px);padding:34px 28px 30px;text-align:center;border:1px solid rgba(25,200,255,.65);border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(184,76,255,.25),transparent 55%),linear-gradient(145deg,#11172b,#070c19);box-shadow:0 0 24px rgba(184,76,255,.3),0 0 48px rgba(25,200,255,.16);animation:welcome-rise .45s ease both}
+.welcome-dialog:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,211,61,.2);border-radius:16px;pointer-events:none}
+.welcome-close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:#ffffff10;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.welcome-mark{color:#65dfff;font-size:11px;font-weight:900;letter-spacing:3px;margin-bottom:12px}
+.welcome-dialog h2{font-size:clamp(23px,5vw,31px);line-height:1.25;margin:0 0 17px;color:#fff;text-shadow:0 0 18px #a64cff55}
+.welcome-dialog h2 span{display:block;color:#ffd33d}
+.welcome-dialog p{margin:8px 0;color:#d9e2f2;font-size:14px}
+.welcome-dialog .welcome-greeting{font-size:17px;font-weight:900;color:#ffd66b}
+.welcome-dialog .welcome-inspire{color:#aeeaff;font-weight:800}
+.welcome-motto{margin:19px 0;color:#bca7ff;font-size:10px;font-weight:900;letter-spacing:2px}
+.welcome-motto i{font-style:normal;color:#ffd33d;padding:0 5px}
+.welcome-enter{position:relative;z-index:1;width:min(100%,250px);min-height:48px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(100deg,#ffd33d,#ff9e35 48%,#b84cff);color:#120d20;font-size:13px;font-weight:1000;letter-spacing:1px;cursor:pointer;box-shadow:0 0 22px rgba(184,76,255,.28);transition:transform .2s ease,filter .2s ease}
+.welcome-enter:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.welcome-enter span{font-size:18px;margin-left:8px}
+@keyframes welcome-rise{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Larger premium resource cards; keep every uploaded sample fully visible */
+.vn-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.resource-card,.code-resource-card{min-width:0;padding:17px!important;border:1px solid rgba(25,200,255,.42)!important;border-radius:19px!important;background:linear-gradient(145deg,#121a31,#080e1d)!important;box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.04);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.resource-card:hover,.code-resource-card:hover{transform:translateY(-4px);border-color:rgba(255,211,61,.75)!important;box-shadow:0 16px 36px rgba(90,45,170,.22)}
+.resource-card img,.code-resource-card img{width:100%;height:310px!important;object-fit:contain!important;object-position:center;background:#030812;border:1px solid rgba(255,255,255,.08);border-radius:13px!important;padding:5px}
+.resource-card h3,.code-resource-card h3{font-size:clamp(17px,2vw,21px);margin:12px 2px 8px;color:#f6f3ff}
+.resource-card p{font-size:14px;line-height:1.7;color:#c5d0e2}
+.code-resource-card button{margin-top:10px;min-height:46px;border-radius:11px!important;background:linear-gradient(100deg,#ffd33d,#ff9f35)!important;color:#17101e!important;font-size:14px!important}
+.vn-home-card img{object-fit:contain!important}
+@media(max-width:700px){
+ .welcome-dialog{padding:31px 19px 24px}
+ .welcome-dialog p{font-size:13px}
+ .vn-gallery{grid-template-columns:1fr;gap:17px}
+ .resource-card,.code-resource-card{padding:13px!important}
+ .resource-card img,.code-resource-card img{height:auto!important;aspect-ratio:4/3;object-fit:contain!important}
+}
