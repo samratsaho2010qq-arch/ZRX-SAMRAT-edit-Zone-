@@ -62,9 +62,7 @@
   <style>
     .social-head svg, .footer-social svg { width:20px; height:20px; display:block; }
     .contact-list svg { width:25px; height:25px; display:block; }
-    .vn-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .vn-gallery > * { min-width:0; }
-    @media(max-width:600px) { .vn-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } }
 
     /* Learning Studio section */
     .learning-studio {
@@ -245,22 +243,25 @@
   </article>
 </section>
 
-<section id="prompt-showcase" class="split-section">
+<section id="prompt-showcase" class="split-section prompt-feature-section">
   <div class="panel prompt-panel">
     <div class="section-title"><span>✦</span><h2>Photo Editing Prompt Showcase</h2></div>
     <div class="prompt-content">
-      <div>
-        <label>NEW PHOTO EDITING PROMPT #001</label>
+      <div class="prompt-feature-copy">
+        <label>FEATURED AI PHOTO EDIT</label>
         <h3>Cinematic Double Exposure Poster</h3>
-        <p>নিজের আপলোড করা ছবিকে cinematic double-exposure poster style-এ রূপ দিতে নিচের prompt-টি কপি করে ব্যবহার করুন।</p>
-        <textarea id="photo-prompt" readonly rows="10">Transform the uploaded photo into a premium cinematic double-exposure portrait poster. Preserve the person's recognizable facial identity, natural skin tone and key features. Create a large dramatic black-and-white close-up portrait in the upper background, blended artistically with a smaller full-body color portrait of the same person in the lower foreground. Use a moody mountain landscape at sunset, atmospheric haze, subtle film grain, bold teal and muted red paint strokes, deep shadows, realistic lighting, crisp details and professional editorial color grading. Add balanced composition, layered depth and a stylish modern Instagram poster aesthetic. Keep the subject natural and photorealistic. No extra people, no distorted face, no duplicate facial features, no watermark and no unwanted text. Vertical 4:5 poster composition.</textarea>
-        <button class="copy" id="copy-photo-prompt" type="button">▣ Copy Prompt</button>
-        <p id="copy-status" aria-live="polite"></p>
+        <p>প্রথমে নমুনা ছবিটি দেখুন। তারপর Details Page-এ গিয়ে সম্পূর্ণ Prompt, Copy Button এবং কীভাবে ব্যবহার করবেন তা ধাপে ধাপে জেনে নিন।</p>
+        <ol class="prompt-steps-preview">
+          <li>নমুনা ছবিতে ক্লিক করুন</li>
+          <li>Prompt ও ব্যবহারবিধি পড়ুন</li>
+          <li>Copy করে AI Tool-এ ব্যবহার করুন</li>
+        </ol>
+        <a class="prompt-detail-cta" href="./prompts/before-after-background.html">View Prompt Details <span>→</span></a>
       </div>
-      <div class="result-image">
+      <a class="result-image prompt-showcase-image" href="./prompts/before-after-background.html" aria-label="View prompt example and instructions">
         <img src="./assets/prompt-showcase-before-after.png" alt="Before and after photo editing example" loading="lazy">
-        <b>Example Result</b>
-      </div>
+        <b>Tap to View Details ↗</b>
+      </a>
     </div>
   </div>
 </section>
