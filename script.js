@@ -10,13 +10,16 @@ const menu = document.querySelector('.hamburger');
 const nav = document.querySelector('.header nav');
 
 if (menu && nav) {
+  menu.setAttribute('aria-expanded', 'false');
   menu.addEventListener('click', () => {
-    nav.classList.toggle('open');
+    const isOpen = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(isOpen));
   });
 
   nav.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       nav.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
     });
   });
 }
@@ -516,3 +519,29 @@ loadPromptGallery();
 loadPhotoCodesGallery();
 loadVNImages();
         
+
+
+// 9. Homepage live search across visible resources and feature sections
+(function setupSiteSearch() {
+  const input = document.getElementById('site-search-input');
+  const clear = document.getElementById('site-search-clear');
+  const status = document.getElementById('site-search-status');
+  if (!input || !status) return;
+  function runSearch() {
+    const query = input.value.trim().toLocaleLowerCase();
+    let shown = 0;
+    const targets = Array.from(document.querySelectorAll('.feature, .update, .resource-card, .code-resource-card, .vn-home-card, .gallery-grid > *'));
+    targets.forEach(card => {
+      const haystack = (card.innerText || '') + ' ' + (card.querySelector('img')?.alt || '');
+      const match = !query || haystack.toLocaleLowerCase().includes(query);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    status.textContent = query
+      ? (shown ? `${shown}টি মিল পাওয়া গেছে।` : 'কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।')
+      : 'কোনো কিছু খুঁজতে উপরের বক্সে লিখুন।';
+    if (query) document.querySelector('.site-search-section')?.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  input.addEventListener('input', runSearch);
+  clear?.addEventListener('click', () => { input.value = ''; runSearch(); input.focus(); });
+})();

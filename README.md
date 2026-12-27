@@ -1,44 +1,34 @@
-# ZRX SAMRAT Edit Zone — Auto VN Image System
+# ZRX SAMRAT Edit Zone — Website Release 1.1
 
-This version is prepared for GitHub Pages and includes an automatic VN QR/image system.
+This is the source package for the ZRX SAMRAT Edit Zone static website, prepared for GitHub Pages. It is the website project (not the separate PWA app).
 
-## How it works
+## Included improvements
 
-1. Your website reads `assets/vn/manifest.json`.
-2. A GitHub Action watches the `assets/vn/` folder.
-3. Whenever you upload a new `.png`, `.jpg`, `.jpeg`, `.webp`, or `.gif` file into `assets/vn/` and commit/push it, the Action scans the folder.
-4. It automatically updates `assets/vn/manifest.json`.
-5. The website then displays the new image in the **Video Making & VN QR** section.
+- Homepage search for the main resource cards and galleries.
+- Search and category filters on the All AI Prompts page.
+- Clearer resource navigation and shortcut links.
+- Mobile navigation accessibility and responsive layouts.
+- Updated social/contact destinations using the links supplied for this project.
+- Expanded sitemap and page-level SEO descriptions/canonical URLs.
+- Existing Welcome Pop-up design and its ENTER WEBSITE button are preserved.
 
-### To add a new VN QR/image later
+## Publish on GitHub Pages
 
-Upload it here:
+1. Download and extract this ZIP.
+2. Upload the **contents** of `ZRX-SAMRAT-edit-Zone--main` to the root of the existing GitHub repository (not the containing folder itself).
+3. Commit the changes to the `main` branch.
+4. In GitHub, open **Settings → Pages** and ensure the source is **Deploy from a branch**, branch **main**, folder **/ (root)**.
+5. Wait for the Pages deployment workflow to finish, then open the website URL.
 
-`assets/vn/your-new-qr.png`
+## Adding resources
 
-Then commit the change to GitHub.
+- AI prompts: add the prompt page/image and update `prompts/manifest.json`.
+- Photo codes: upload supported image files to `photo-codes/images/`.
+- VN templates: upload a preview and matching QR image into `assets/vn/`; use matching names ending in `-preview` and `-qr`.
+- The GitHub Action in `.github/workflows/` updates the VN manifest after uploads.
 
-**You do not need to edit `index.html`.**
+## Notes
 
-## GitHub Pages setup
-
-1. Upload the entire project to your repository.
-2. Go to **Settings → Pages**.
-3. Choose **Deploy from a branch → main → / (root)**.
-4. Save.
-5. Go to the **Actions** tab once and make sure GitHub Actions are allowed/enabled for the repository.
-6. After uploading a new image to `assets/vn/`, wait for **Update VN image list** to finish.
-7. Refresh the website. The new image will appear automatically.
-
-## Important
-
-- This is a static GitHub Pages site, so the automation happens through GitHub Actions after each upload/commit.
-- If you upload an image through the GitHub website, make sure you click **Commit changes**.
-- Supported image types: PNG, JPG/JPEG, WEBP, GIF.
-- Do not upload private or copyrighted images unless you have permission to use them.
-
-## Contact
-
-Instagram: https://www.instagram.com/zrx_samrat_w.b?stkn=dmRsemcydnF0d2Rh  
-WhatsApp: https://wa.me/918670884540  
-Email: samratsaho2010qq@gmail.com
+- This is a static website. Dynamic resource galleries use the repository's public GitHub contents API and the JSON manifests in this package.
+- Do not upload private or copyrighted material unless you have permission to use it.
+- Test the GitHub Pages deployment after publishing; creating this ZIP does not itself publish changes to GitHub.

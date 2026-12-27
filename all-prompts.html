@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore AI photo editing prompts, creative styles and step-by-step prompt details at ZRX SAMRAT Edit Zone.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://samratsaho2010qq-arch.github.io/ZRX-SAMRAT-edit-Zone-/all-prompts.html">
 <title>All AI Prompts | ZRX SAMRAT Edit Zone</title>
 <link rel="stylesheet" href="./style.css">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
@@ -27,6 +30,7 @@
 .instagram-button{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;background:linear-gradient(45deg,#feda75,#d62976,#962fbf,#4f5bd5);color:white;font-size:11px;font-weight:800}
 .instagram-button span{font-size:19px}
 .empty{color:var(--muted);font-size:12px;padding:20px}
+.prompt-tools{display:grid;gap:12px;margin-top:20px}.prompt-tools input{width:100%;min-height:48px;padding:12px 15px;border:1px solid rgba(184,76,255,.55);border-radius:12px;background:#080e1d;color:#fff;font:inherit;outline:none}.prompt-tools input:focus{border-color:#ffd33d;box-shadow:0 0 0 3px #ffd33d22}.prompt-categories{display:flex;flex-wrap:wrap;gap:8px}.prompt-categories button{padding:9px 14px;border:1px solid #4a376a;border-radius:999px;background:#10172b;color:#dce5f5;font-weight:800;cursor:pointer}.prompt-categories button.active,.prompt-categories button:hover{background:linear-gradient(100deg,#a83cff,#5b54ff);border-color:#c98cff;color:#fff}.prompt-card[hidden]{display:none}
 @media(max-width:700px){.prompt-grid{grid-template-columns:1fr;gap:18px}.prompt-card img{height:auto;aspect-ratio:4/3}.prompt-info{padding:17px}.prompt-info h3{font-size:19px}.prompt-info p{font-size:14px}.prompt-link{font-size:14px}}
 </style>
 </head>
@@ -49,6 +53,8 @@
 </div>
 
 <p class="page-intro">Explore all AI photo editing prompts — নতুন ও পুরোনো সব এক জায়গায়।</p>
+<div class="prompt-tools"><input id="prompt-search" type="search" placeholder="Search prompts…" aria-label="Search prompts"><div id="prompt-categories" class="prompt-categories" aria-label="Filter by category"><button type="button" class="active" data-category="all">All</button></div></div>
+<p id="prompt-results" class="page-intro" aria-live="polite">Loading prompt categories…</p>
 
 <div id="prompt-list" class="prompt-grid">
 <p class="empty">Loading prompts...</p>
@@ -64,6 +70,14 @@
 </footer>
 
 <script>
+let promptCards=[];
+let selectedCategory="all";
+function filterPrompts(){
+ const q=(document.getElementById("prompt-search")?.value||"").trim().toLowerCase();
+ let visible=0;
+ promptCards.forEach(({card,category,text})=>{const okCategory=selectedCategory==="all"||category===selectedCategory;const okText=!q||text.includes(q);card.hidden=!(okCategory&&okText);if(!card.hidden)visible++;});
+ const result=document.getElementById("prompt-results");if(result)result.textContent=`${visible}টি Prompt দেখানো হচ্ছে`;
+}
 async function loadPrompts(){
 const box=document.getElementById("prompt-list");
 
@@ -79,6 +93,11 @@ box.innerHTML='<p class="empty">No prompts added yet.</p>';
 return;
 }
 
+const categorySet=new Set(items.map(item=>(item.category||"AI Photo Editing").trim()).filter(Boolean));
+const categoryBox=document.getElementById("prompt-categories");
+categorySet.forEach(category=>{const button=document.createElement("button");button.type="button";button.dataset.category=category;button.textContent=category;button.addEventListener("click",()=>{selectedCategory=category;categoryBox.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===button));filterPrompts();});categoryBox.appendChild(button);});
+categoryBox.querySelector('[data-category="all"]').addEventListener("click",()=>{selectedCategory="all";categoryBox.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.category==="all"));filterPrompts();});
+document.getElementById("prompt-search")?.addEventListener("input",filterPrompts);
 items.slice().reverse().forEach(item=>{
 const card=document.createElement("article");
 card.className="prompt-card";
@@ -114,7 +133,10 @@ link.textContent="View Prompt & How to Use →";
 info.append(category,title,description,link);
 card.append(imageLink,info);
 box.appendChild(card);
+const categoryValue=(item.category||"AI Photo Editing").trim();
+promptCards.push({card,category:categoryValue,text:[item.title,item.description,categoryValue].join(" ").toLowerCase()});
 });
+filterPrompts();
 
 }catch(error){
 box.innerHTML='<p class="empty">Prompts could not be loaded. Please check the manifest.json file.</p>';
