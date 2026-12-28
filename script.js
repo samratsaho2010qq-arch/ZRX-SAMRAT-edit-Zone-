@@ -170,7 +170,7 @@ async function loadPromptGallery() {
       return;
     }
 
-    prompts.slice().reverse().slice(0, 2).forEach(prompt => {
+    prompts.slice().reverse().slice(0, 4).forEach(prompt => {
       if (!prompt || !prompt.title || !prompt.file) return;
 
       const card = makeCard();
@@ -438,7 +438,7 @@ async function loadVNImages() {
         b.title.localeCompare(a.title);
     });
 
-    const latestItems = items.slice(0, 2);
+    const latestItems = items.slice(0, 4);
 
     if (latestItems.length === 0) {
       box.textContent = 'No VN preview images found. Add files ending with -preview.';
@@ -514,34 +514,7 @@ async function loadVNImages() {
 })();
 
 // 7. Start Homepage Galleries
-loadPhotoGallery();
-loadPromptGallery();
-loadPhotoCodesGallery();
-loadVNImages();
+// Resource galleries are rendered by content-upgrades.js so every category uses one consistent card system.
         
 
 
-// 9. Homepage live search across visible resources and feature sections
-(function setupSiteSearch() {
-  const input = document.getElementById('site-search-input');
-  const clear = document.getElementById('site-search-clear');
-  const status = document.getElementById('site-search-status');
-  if (!input || !status) return;
-  function runSearch() {
-    const query = input.value.trim().toLocaleLowerCase();
-    let shown = 0;
-    const targets = Array.from(document.querySelectorAll('.feature, .update, .resource-card, .code-resource-card, .vn-home-card, .gallery-grid > *'));
-    targets.forEach(card => {
-      const haystack = (card.innerText || '') + ' ' + (card.querySelector('img')?.alt || '');
-      const match = !query || haystack.toLocaleLowerCase().includes(query);
-      card.hidden = !match;
-      if (match) shown++;
-    });
-    status.textContent = query
-      ? (shown ? `${shown}টি মিল পাওয়া গেছে।` : 'কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।')
-      : 'কোনো কিছু খুঁজতে উপরের বক্সে লিখুন।';
-    if (query) document.querySelector('.site-search-section')?.scrollIntoView({behavior:'smooth', block:'nearest'});
-  }
-  input.addEventListener('input', runSearch);
-  clear?.addEventListener('click', () => { input.value = ''; runSearch(); input.focus(); });
-})();

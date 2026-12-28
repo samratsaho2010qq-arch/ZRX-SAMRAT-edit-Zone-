@@ -17,13 +17,13 @@
   <meta property="og:title" content="ZRX SAMRAT Edit Zone | AI Prompts & Photo Editing">
   <meta property="og:description" content="Creative Photo Editing, AI Prompts, VN QR Codes and easy Video Editing Tutorials — সব এক জায়গায়।">
   <meta property="og:url" content="https://samratsaho2010qq-arch.github.io/ZRX-SAMRAT-edit-Zone-/">
-  <meta property="og:image" content="https://samratsaho2010qq-arch.github.io/ZRX-SAMRAT-edit-Zone-/viral-double-exposure-poster.png">
+  <meta property="og:image" content="https://samratsaho2010qq-arch.github.io/ZRX-SAMRAT-edit-Zone-/viral-double-exposure-poster.webp">
   <meta property="og:image:alt" content="ZRX SAMRAT Edit Zone creative photo editing">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ZRX SAMRAT Edit Zone">
   <meta name="twitter:description" content="AI Photo Editing Prompts, Creative Editing Ideas and VN QR Resources.">
-  <meta name="twitter:image" content="https://samratsaho2010qq-arch.github.io/ZRX-SAMRAT-edit-Zone-/viral-double-exposure-poster.png">
+  <meta name="twitter:image" content="https://samratsaho2010qq-arch.github.io/ZRX-SAMRAT-edit-Zone-/viral-double-exposure-poster.webp">
 
   <link rel="icon" href="./logo.jpg" type="image/jpeg">
   <link rel="shortcut icon" href="./logo.jpg" type="image/jpeg">
@@ -147,7 +147,8 @@
     <span><strong>ZRX <b>SAMRAT</b></strong><small>Edit Zone</small></span>
   </a>
 
-  <button class="hamburger" aria-label="Open menu">☰</button>
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+  <button class="header-search-toggle" id="header-search-toggle" type="button" aria-label="Open search" aria-expanded="false">⌕</button>
 
   <nav>
     <a class="active" href="#home">Home</a>
@@ -157,7 +158,10 @@
     <a href="#gallery">Gallery</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a href="#tzone-section">ZRX SAMRAT T-Zone ↗</a>
+    <a href="#capcut-section">CapCut Templates</a>
+    <a href="./tzone.html">ZRX SAMRAT T-Zone ↗</a>
+    <a href="#saved-posts">Saved Posts</a>
+    <button type="button" class="nav-theme-toggle" id="theme-toggle">☼ Dark / Light Mode</button>
   </nav>
 
   <a class="tzone-top" href="#tzone-section">✦ T-ZONE ↗</a>
@@ -202,35 +206,23 @@
   </div>
 </section>
 
-<section class="updates">
-  <div class="section-title"><span>⚡</span><h2>Latest Updates</h2></div>
-  <div class="update-grid">
-    <a href="#prompt-showcase" class="update">
-      <div class="thumb mountain">AI</div>
-      <div><b>New Photo Editing Prompt</b><small>Cinematic Double Exposure</small><u>View Now →</u></div>
-    </a>
-    <a href="#gallery-grid" class="update">
-      <div class="thumb portrait">EDIT</div>
-      <div><b>Latest Edited Photo</b><small>Creative Poster Style</small><u>View Now →</u></div>
-    </a>
-    <a href="#vn-qr" class="update">
-      <div class="thumb vn">VN</div>
-      <div><b>VN QR Code</b><small>Scan & Edit Like a Pro</small><u>View Now →</u></div>
-    </a>
-  </div>
+<section class="updates trending-section" aria-label="Latest trending posts">
+  <div class="trending-heading"><span>⚡</span><strong>LIVE TRENDING</strong><small>সর্বশেষ পোস্ট</small></div>
+  <div id="trending-track" class="trending-track" aria-live="polite"><span class="loading-inline">নতুন পোস্ট লোড হচ্ছে…</span></div>
 </section>
 
 <section class="site-search-section" aria-labelledby="site-search-title">
   <div class="site-search-heading"><span>⌕</span><div><h2 id="site-search-title">ওয়েবসাইটে খুঁজুন</h2><p>Photo Editing, AI Prompts, Codes ও VN Templates সহজে খুঁজে নিন।</p></div></div>
   <label class="site-search-box" for="site-search-input"><span aria-hidden="true">⌕</span><input id="site-search-input" type="search" placeholder="যেমন: cinematic, VN, double exposure…" autocomplete="off"><button id="site-search-clear" type="button" aria-label="Clear search">×</button></label>
+  <div class="advanced-search-tools"><select id="search-category" aria-label="Filter category"><option value="all">সব বিভাগ</option><option value="prompts">Photo Editing Prompts</option><option value="codes">Photo Editing Codes</option><option value="vn">VN Templates</option><option value="capcut">CapCut Templates</option><option value="tzone">T-Zone Templates</option></select><select id="search-sort" aria-label="Sort posts"><option value="newest">সর্বশেষ আগে</option><option value="oldest">পুরোনো আগে</option><option value="title">নাম অনুযায়ী</option></select></div>
   <p id="site-search-status" class="site-search-status" aria-live="polite">কোনো কিছু খুঁজতে উপরের বক্সে লিখুন।</p>
-  <div class="search-shortcuts"><a href="./all-prompts.html">✦ AI Prompts</a><a href="./all-codes.html">▣ Photo Codes</a><a href="./all-vn.html">▶ VN Templates</a><a href="#gallery-grid">▧ Gallery</a></div>
+  <div class="search-shortcuts"><a href="./all-prompts.html">✦ AI Prompts</a><a href="./all-codes.html">▣ Photo Codes</a><a href="./all-vn.html">▶ VN Templates</a><a href="./all-capcut.html">✦ CapCut</a><a href="./tzone.html">T-Zone</a><a href="#gallery-grid">▧ Gallery</a></div>
 </section>
 
 <section class="cards" aria-label="Main features">
   <article id="photo" class="feature card-gold">
     <div class="feature-image photo-image">
-      <img src="./viral-double-exposure-poster.png" alt="Cinematic double exposure photo editing example" loading="lazy">
+      <img src="./viral-double-exposure-poster.webp" alt="Cinematic double exposure photo editing example" loading="lazy">
       <span>CREATIVE EDIT</span>
     </div>
     <div class="feature-icon">▣</div>
@@ -289,7 +281,7 @@
 
 <section class="vn-section">
   <div class="vn-heading">
-    <div><span>✦</span><h2>Latest Photo Editing Prompts</h2><p>নতুন AI Photo Editing Prompt দেখুন ও ব্যবহার করুন।</p></div>
+    <div><span>✦</span><h2>Latest Photo Editing Prompts</h2><p>Explore creative AI photo editing prompts to transform your photos with amazing styles and effects.</p></div>
     <a href="./all-prompts.html" class="view-all">View All Prompts →</a>
   </div>
   <div id="home-prompts" class="vn-gallery"><div class="loading">Loading prompts…</div></div>
@@ -297,7 +289,7 @@
 
 <section class="vn-section">
   <div class="vn-heading">
-    <div><span>▧</span><h2>Latest Photo Editing Codes</h2><p>সর্বশেষ Photo Editing Code ও QR resource দেখুন।</p></div>
+    <div><span>▧</span><h2>Latest Photo Editing Codes</h2><p>Find ready-to-use photo editing codes, copy them and use them to create amazing photo edits.</p></div>
     <a href="./all-codes.html" class="view-all">View All Codes →</a>
   </div>
   <div id="home-codes" class="vn-gallery"><div class="loading">Loading codes…</div></div>
@@ -305,33 +297,41 @@
 
 <section id="vn-qr" class="vn-section">
   <div class="vn-heading">
-    <div><span>▶</span><h2>Latest VN Templates</h2><p>Scan the latest VN QR codes and access editing packs, templates & more.</p></div>
+    <div><span>▶</span><h2>Latest VN Templates</h2><p>Discover VN video editing templates with QR codes, previews and easy editing guides.</p></div>
     <a href="./all-vn.html" class="view-all">View All VN QR →</a>
   </div>
   <div id="vn-gallery" class="vn-gallery"><div class="loading">Loading VN images…</div></div>
 </section>
 
+<section class="vn-section" id="capcut-section">
+  <div class="vn-heading"><div><span>▶</span><h2>Latest CapCut Templates</h2><p>Discover CapCut templates and easy video-editing ideas.</p></div><a href="./all-capcut.html" class="view-all">View All CapCut →</a></div>
+  <div id="capcut-gallery" class="vn-gallery"><div class="loading">Loading CapCut templates…</div></div>
+</section>
+
+<section class="vn-section" id="tzone-preview-section">
+  <div class="vn-heading"><div><span>✦</span><h2>Latest ZRX SAMRAT T-Zone Templates</h2><p>Green screen, overlays, effects and creative resources.</p></div><a href="./tzone.html" class="view-all">Visit T-Zone →</a></div>
+  <div id="tzone-gallery" class="vn-gallery"><div class="loading">Loading T-Zone templates…</div></div>
+</section>
+
+<section class="saved-section" id="saved-posts" hidden>
+  <div class="vn-heading"><div><span>★</span><h2>Saved Posts</h2><p>এই ডিভাইসে সেভ করা পোস্টগুলো।</p></div><button id="clear-saved" type="button" class="small-action">Clear Saved</button></div>
+  <div id="saved-gallery" class="vn-gallery"></div>
+</section>
+<section class="saved-section" id="recent-posts" hidden>
+  <div class="vn-heading"><div><span>◷</span><h2>Recently Viewed</h2><p>এই ডিভাইসে সম্প্রতি দেখা পোস্ট।</p></div></div>
+  <div id="recent-gallery" class="vn-gallery"></div>
+</section>
+<section class="saved-section" id="popular-posts" hidden>
+  <div class="vn-heading"><div><span>↗</span><h2>Popular on This Device</h2><p>এই ডিভাইসে বেশি খোলা পোস্ট।</p></div></div>
+  <div id="popular-gallery" class="vn-gallery"></div>
+</section>
 
 <section class="tzone-card" id="tzone-section">
   <span class="tz-kicker">A PART OF ZRX SAMRAT</span>
   <h2>✦ ZRX SAMRAT T-Zone</h2>
   <p>Your Editing Resources, All in One Zone! Green Screen Templates, Lyrics Videos, Overlay Videos, Effects ও Animation—এডিটিংকে আরও সহজ করতে প্রয়োজনীয় রিসোর্স খুঁজে নিন আমাদের T-Zone-এ।</p>
-  <button class="tzone-main-btn" type="button" id="open-tzone">EXPLORE T-ZONE <span>↗</span></button>
+  <a class="tzone-main-btn" href="./tzone.html">VISIT T-ZONE <span>↗</span></a>
 </section>
-<div class="tzone-modal" id="tzone-modal" aria-hidden="true">
-  <div class="tzone-dialog" role="dialog" aria-modal="true" aria-labelledby="tzone-title">
-    <button class="tzone-close" type="button" id="close-tzone" aria-label="Close">×</button>
-    <span class="tz-kicker">TEMPLATES • EFFECTS • CREATIVE RESOURCES</span>
-    <h2 id="tzone-title">ZRX SAMRAT T-Zone</h2>
-    <p>ভিডিও এডিটিং আরও সহজ করতে Green Screen Template, Lyrics Song, Overlay Video, Effects ও Animation সংগ্রহ করুন। নতুন রিসোর্স ও ডাউনলোড নির্দেশনা পেতে আমাদের সোশ্যাল পেজে প্রবেশ করুন।</p>
-    <div class="tzone-links">
-      <a class="tz-ig" href="https://www.instagram.com/zrx_samrat_tzone?jplx=Ym0xaDk4cTZldDM0" target="_blank" rel="noopener noreferrer">◎ Instagram</a>
-      <a class="tz-yt" href="https://www.youtube.com/@ZRXSAMRATeditZone" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
-      <a class="tz-mail" href="mailto:monershokti01@gmail.com">✉ Email 1</a>
-      <a class="tz-mail" href="mailto:samratsaho2010qq@gmail.com">✉ Email 2</a>
-    </div>
-  </div>
-</div>
 
 <!-- ZRX SAMRAT Learning Studio: social tutorial links -->
 <section class="learning-studio" id="learning-studio">
@@ -352,7 +352,7 @@
 <section id="gallery-grid" class="gallery-section">
   <div class="section-title"><span>▧</span><h2>Creative Gallery</h2><a href="./photo-editing.html">View All →</a></div>
   <div class="gallery-grid">
-    <img src="./viral-double-exposure-poster.png" alt="Cinematic double exposure poster" loading="lazy">
+    <img src="./viral-double-exposure-poster.webp" alt="Cinematic double exposure poster" loading="lazy">
     <div class="gallery-placeholder blue-p">AI<br><small>AI Prompt Result</small></div>
     <div class="gallery-placeholder purple-p">EDIT<br><small>Creative Photo</small></div>
     <div class="gallery-placeholder green-p">VN<br><small>Video Resource</small></div>
@@ -393,10 +393,13 @@
     <a href="https://www.youtube.com/@ZRXSAMRATeditZone" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
     <a href="mailto:samratsaho2010qq@gmail.com" aria-label="Email">✉</a>
   </div>
+  <div class="footer-policies"><a href="./privacy-policy.html">Privacy Policy</a><a href="./terms.html">Terms</a></div>
+  <small>Only Text SMS Recieved</small>
   <small>© 2026 ZRX SAMRAT Edit Zone. All rights reserved.</small>
 </footer>
 
 <script src="./script.js"></script>
+<script src="./content-upgrades.js"></script>
 <script>
 (function () {
   const promptBox = document.getElementById("photo-prompt");
