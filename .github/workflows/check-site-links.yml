@@ -1,0 +1,38 @@
+name: Check website links and assets
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  check-internal-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links and assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root=Path('.')
+          bad=[]
+          class Scan(HTMLParser):
+              def __init__(self): super().__init__(); self.refs=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  for k in ('href','src'):
+                      v=a.get(k,'')
+                      if v and not v.startswith(('http://','https://','mailto:','tel:','data:','#','javascript:')):
+                          self.refs.append(v.split('#')[0].split('?')[0])
+          for page in root.rglob('*.html'):
+              if any(part.startswith('.') for part in page.relative_to(root).parts): continue
+              p=Scan(); p.feed(page.read_text(errors='ignore'))
+              for ref in p.refs:
+                  if not ref: continue
+                  target=(page.parent/ref).resolve()
+                  if not target.exists(): bad.append(f'{page}: {ref}')
+          if bad:
+              print('Broken local links/assets:'); print('\n'.join(bad)); raise SystemExit(1)
+          print('All checked local links and assets exist.')
+          PY

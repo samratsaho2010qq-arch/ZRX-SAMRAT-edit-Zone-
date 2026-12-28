@@ -1,0 +1,52 @@
+name: Optimize uploaded images
+on:
+  push:
+    paths:
+      - "capcut/images/**"
+      - "tzone/images/**"
+      - "assets/vn/**"
+      - "prompts/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install pillow
+      - name: Resize and compress supported images
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          roots=[Path('capcut/images'),Path('tzone/images'),Path('assets/vn'),Path('prompts')]
+          exts={'.jpg','.jpeg','.png','.webp'}
+          for folder in roots:
+              if not folder.exists(): continue
+              for path in folder.rglob('*'):
+                  if not path.is_file() or path.suffix.lower() not in exts: continue
+                  try:
+                      with Image.open(path) as im:
+                          im.thumbnail((1800,1800),Image.Resampling.LANCZOS)
+                          if path.suffix.lower() in {'.jpg','.jpeg'}:
+                              if im.mode not in ('RGB','L'): im=im.convert('RGB')
+                              im.save(path,quality=86,optimize=True,progressive=True)
+                          elif path.suffix.lower()=='.png':
+                              im.save(path,optimize=True)
+                          else:
+                              im.save(path,quality=88,method=6)
+                  except Exception as exc:
+                      print(f'Skipped {path}: {exc}')
+          PY
+      - name: Commit optimized assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add capcut/images tzone/images assets/vn prompts
+          git diff --cached --quiet || git commit -m "Optimize uploaded website images"
+          git push
