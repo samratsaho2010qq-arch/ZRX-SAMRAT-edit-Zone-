@@ -1,1 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found | ZRX SAMRAT Edit Zone</title><link rel="stylesheet" href="./style.css"></head><body><main class="hub-page"><h1>404 — Page Not Found</h1><p>The page you are looking for may have moved or is unavailable.</p><a class="resource-detail-link" href="./index.html">Back to Homepage →</a></main></body></html>
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening Code | ZRX SAMRAT Edit Zone</title><link rel="stylesheet" href="./style.css"></head><body><main class="hub-page"><h1>কোড খোলা হচ্ছে...</h1><p id="route-status">অনুগ্রহ করে অপেক্ষা করুন।</p><a class="resource-detail-link" href="./index.html">হোমপেজে ফিরে যান</a></main><script>
+(async()=>{
+ const path=decodeURIComponent(location.pathname.replace(/\/$/,""));
+ const slug=path.split("/").pop().replace(/\.(html?)$/i,"").toLowerCase();
+ const base=new URL("./",location.href);
+ if(!slug||slug==="index"||slug==="404"){location.replace(new URL("index.html",base));return;}
+ try{
+  const api="https://api.github.com/repos/samratsaho2010qq-arch/ZRX-SAMRAT-edit-Zone-/contents/photo-codes/images?ref=main";
+  const res=await fetch(api);if(!res.ok)throw new Error();
+  const files=await res.json();
+  const match=files.find(f=>/\.(png|jpe?g|webp|gif)$/i.test(f.name)&&f.name.replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")===slug);
+  if(!match)throw new Error();
+  location.replace(new URL("code-template.html?file="+encodeURIComponent(match.name),base));
+ }catch(e){document.getElementById("route-status").textContent="এই কোডের Preview Image পাওয়া যায়নি।";}
+})();
+</script></body></html>
