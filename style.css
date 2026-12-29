@@ -192,3 +192,9 @@ body.welcome-open{overflow:hidden}
 .social-head{gap:6px;align-items:center}
 .social-head a{width:25px;height:25px;min-width:25px;border-radius:7px;font-size:14px}
 .social-head a svg{width:15px;height:15px;display:block}
+
+
+/* Desktop Mode advisory below the header: clear, compact and non-blocking. */
+.desktop-mode-notice{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 22px;padding:9px 4%;text-align:center;background:rgba(90,0,12,.16);border-bottom:1px solid rgba(255,55,65,.28)}
+.desktop-mode-notice p{margin:0;color:#ff454f;font-size:12px;font-weight:800;line-height:1.5;text-shadow:0 0 8px rgba(255,40,55,.18)}
+@media(max-width:700px){.desktop-mode-notice{flex-direction:column;gap:2px;padding:8px 10px}.desktop-mode-notice p{font-size:11px}}
