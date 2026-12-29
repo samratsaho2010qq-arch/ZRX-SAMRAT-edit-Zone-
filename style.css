@@ -232,3 +232,39 @@ body{margin-left:auto;margin-right:auto}
 }
 @media(max-width:380px){.cards{gap:8px}.feature p{font-size:10px}.feature .explore{font-size:9px}.social-head{gap:12px}.social-head a{width:31px;height:31px}.trending-item{flex-basis:136px;width:136px}.studio-socials{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.trending-flow{animation:none!important}.trending-item{transition:none!important}}
+
+/* Final refinement: compact header socials and desktop-inspired mobile layout */
+.social-head{align-items:center;gap:10px}
+.social-head a{width:30px;height:30px;min-width:30px;min-height:30px;border-radius:50%;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.social-head svg{width:15px;height:15px}
+@media(max-width:700px){
+  .header{min-height:68px;padding:7px 10px;gap:5px}
+  .brand{gap:6px}
+  .brand img{width:38px;height:38px}
+  .brand strong{font-size:clamp(12px,3.7vw,15px)}
+  .brand small{font-size:10px}
+  .social-head{order:3;flex:1 0 100%;display:flex;justify-content:center;gap:9px;padding:3px 0 1px}
+  .social-head a{width:26px;height:26px;min-width:26px;min-height:26px}
+  .social-head svg{width:13px;height:13px}
+  /* Keep the desktop visual language while fitting the actual phone viewport. */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);padding:18px 3.5% 20px}
+  .hero-copy{width:100%;min-width:0}
+  .hero h1{font-size:clamp(27px,7.5vw,36px)}
+  .hero h1 small{font-size:clamp(20px,5.5vw,27px);margin-left:34px}
+  .hero-visual{min-height:190px}
+  .hero-ring{width:min(205px,55vw);height:min(205px,55vw)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .feature-image{height:clamp(100px,29vw,145px)!important}
+  .feature h3{font-size:clamp(12px,3.4vw,15px)}
+  .feature .explore{font-size:10px;padding:7px 9px}
+  .vn-gallery,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .trending-item{flex-basis:clamp(132px,39vw,158px);width:clamp(132px,39vw,158px)}
+}
+@media(max-width:380px){
+  .header{padding-left:8px;padding-right:8px}
+  .brand img{width:34px;height:34px}
+  .social-head{gap:7px}
+  .social-head a{width:24px;height:24px;min-width:24px;min-height:24px}
+  .social-head svg{width:12px;height:12px}
+  .cards{gap:8px}
+}
