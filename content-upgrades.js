@@ -41,7 +41,7 @@
     const isNew=post.createdAt && Date.now()-Date.parse(post.createdAt)<7*86400000;if(isNew){const fresh=document.createElement('span');fresh.className='post-new-badge';fresh.textContent='NEW';media.appendChild(fresh);}
     const title=document.createElement('strong');title.className='post-image-title';title.textContent=post.title;
     media.append(tag,title); card.appendChild(media);
-    const cta=document.createElement('a');cta.className='resource-detail-link';cta.href=post.url;cta.textContent=post.action||'View Details →';
+    const cta=document.createElement('a');cta.className='resource-detail-link';cta.href=post.category==='capcut'&&post.templateUrl?post.templateUrl:post.url;if(post.category==='capcut'&&post.templateUrl){cta.target='_blank';cta.rel='noopener noreferrer';}cta.textContent=post.action||'View Details →';
     card.append(cta); addCardActions(card,post); return card;
   }
   async function json(path) { const r=await fetch(path+'?v='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error(path); return r.json(); }
@@ -61,7 +61,7 @@
       const imageSlugs=new Set(imgs.map(f=>toSlug(f.name)));
       textFiles.filter(f=>f.type==='file'&&/\.txt$/i.test(f.name)&&!imageSlugs.has(toSlug(f.name))).forEach(f=>posts.push({category:'codes',label:'PHOTO EDITING CODE',title:f.name.replace(/\.txt$/i,'').replace(/[-_]/g,' '),url:'./'+toSlug(f.name),slug:f.name,action:'View Code →'}));
     } catch {}
-    try { const a=await json('./capcut/manifest.json'); a.forEach((x,i)=>posts.push({category:'capcut',label:'CAPCUT TEMPLATE',title:x.title||'CapCut Template',image:x.image?'./capcut/'+x.image.replace(/^\//,''):'',url:'./template-detail.html?category=capcut&index='+i,slug:String(i),templateUrl:x.templateUrl,downloadUrl:x.downloadUrl,action:'View CapCut Template →',order:i})); } catch {}
+    try { let a=[]; try { a=await json('./templates.json'); } catch { a=await json('./capcut/manifest.json'); } a.forEach((x,i)=>posts.push({category:'capcut',label:'CAPCUT TEMPLATE',title:x.title||'CapCut Template',image:x.image?(x.image.startsWith('http')?x.image:'./'+x.image.replace(/^\//,'')):'',url:'./template-detail.html?category=capcut&index='+i,slug:String(i),templateUrl:x.templateUrl,downloadUrl:x.downloadUrl,action:'Use This Template →',order:i})); } catch {}
     try { const a=await json('./tzone/manifest.json'); a.forEach((x,i)=>posts.push({category:'tzone',label:'ZRX SAMRAT T-ZONE',title:x.title||'T-Zone Template',image:x.image?'./tzone/'+x.image.replace(/^\//,''):'',url:'./template-detail.html?category=tzone&index='+i,slug:String(i),instagramUrl:x.instagramUrl,downloadUrl:x.downloadUrl,action:'View T-Zone Template →',order:i})); } catch {}
     return posts;
   }

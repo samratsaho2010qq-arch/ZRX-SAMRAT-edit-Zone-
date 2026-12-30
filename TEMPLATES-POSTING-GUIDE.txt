@@ -1,0 +1,17 @@
+ZRX SAMRAT edit Zone — CapCut Template Posting
+
+To publish a new CapCut template later, edit only the root file templates.json.
+Add one object per template inside the array, for example:
+
+[
+  {
+    "title": "Template title",
+    "image": "capcut/preview-image.webp",
+    "description": "Short optional description",
+    "templateUrl": "https://www.capcut.com/t/PASTE_REAL_TEMPLATE_SHARE_LINK_HERE"
+  }
+]
+
+Upload the preview image to the capcut/ folder and paste the exact share link copied from the published CapCut template. Do not use a normal video URL. The Use This Template link relies on CapCut's own share link and phone/browser app-link handling.
+
+The current templates.json is an empty array, so no new templates are posted yet.
