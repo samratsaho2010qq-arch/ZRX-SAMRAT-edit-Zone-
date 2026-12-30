@@ -220,3 +220,56 @@ body.desktop-advisory-open{overflow:hidden}
   body{padding-bottom:58px}
 }
 @media(max-width:380px){.cards{gap:7px!important}.feature-image{height:90px!important}.feature h3{font-size:11px!important}.feature p{font-size:9px}}
+
+
+/* ZRX final mobile-device layout: keep two cards per row even in Chrome Desktop Site. */
+@media (max-device-width: 700px), (pointer: coarse) and (max-width: 1100px) {
+  html, body { max-width: 100%; }
+  body { overflow-x: clip; }
+  .updates, .cards, .split-section, .vn-section, .gallery-section, .about-contact,
+  .saved-section, .site-search-section {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cards {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .feature { min-width: 0; }
+  .feature-image { height: clamp(82px, 20vw, 132px) !important; }
+  .feature h3 { font-size: clamp(11px, 2.2vw, 14px) !important; }
+  .feature p { font-size: clamp(9px, 1.8vw, 11px) !important; }
+  .feature .explore { font-size: 10px !important; }
+  .vn-gallery, #capcut-gallery, #tzone-gallery, #home-prompts, #home-codes {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .resource-card.post-card, .code-resource-card {
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px !important;
+  }
+  .post-card-media { min-width: 0; }
+  .post-card-media img,
+  .resource-card.post-card .post-card-media img,
+  .code-resource-card img {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    max-width: 100%;
+    max-height: none;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center;
+  }
+  .post-card-actions { flex-direction: row !important; }
+  .post-card-actions button { min-width: 0; font-size: 10px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .tzone-social-links { justify-content: center; }
+}
