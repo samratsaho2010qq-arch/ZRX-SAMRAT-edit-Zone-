@@ -314,10 +314,6 @@
   <h2>✦ ZRX SAMRAT T-Zone</h2>
   <p>Your Editing Resources, All in One Zone! Green Screen Templates, Lyrics Videos, Overlay Videos, Effects ও Animation—এডিটিংকে আরও সহজ করতে প্রয়োজনীয় রিসোর্স খুঁজে নিন আমাদের T-Zone-এ।</p>
   <a class="tzone-main-btn" href="./tzone.html">VISIT T-ZONE <span>↗</span></a>
-  <div class="tzone-social-links" aria-label="T-Zone social links">
-    <a class="tzone-social tzone-instagram" href="https://www.instagram.com/zrx_samrat_tzone?jplx=Ym0xaDk4cTZldDM0" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-    <a class="tzone-social tzone-youtube" href="https://www.youtube.com/@ZRXSAMRATT-Zone" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-  </div>
 </section>
 
 <!-- ZRX SAMRAT Learning Studio: social tutorial links -->
@@ -434,7 +430,10 @@
   const closeButtons = [document.getElementById('desktop-advisory-x'), document.getElementById('desktop-advisory-close')];
   const help = document.getElementById('desktop-advisory-help');
   if (!modal || !enable || !help) return;
-  const isMobile = window.matchMedia('(max-width: 700px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  // Detect the physical mobile device even when Chrome requests the desktop site.
+  const isMobile = Boolean(navigator.userAgentData?.mobile)
+    || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || window.matchMedia('(max-device-width: 768px) and (pointer: coarse)').matches;
   const hide = () => { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('desktop-advisory-open'); };
   closeButtons.forEach(button => button?.addEventListener('click', hide));
   modal.addEventListener('click', event => { if (event.target === modal) hide(); });
@@ -442,11 +441,12 @@
   enable.addEventListener('click', () => { help.hidden = false; enable.textContent = 'Got It'; enable.addEventListener('click', hide, { once: true }); });
   document.querySelectorAll('[data-mobile-action]').forEach(button => button.addEventListener('click', () => { const action=button.dataset.mobileAction; if(action==='menu') document.querySelector('.hamburger')?.click(); if(action==='search') document.getElementById('header-search-toggle')?.click(); }));
   if (isMobile) {
+    // Show on every page entry/reload; do not persist a "seen" flag.
     window.setTimeout(() => {
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('desktop-advisory-open');
-    }, 650);
+    }, 450);
   }
 })();
 </script>
