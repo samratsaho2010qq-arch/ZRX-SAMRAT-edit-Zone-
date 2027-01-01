@@ -397,8 +397,11 @@ body.desktop-advisory-open{overflow:hidden}
 }
 
 /* Optional Theme Options: original theme remains the untouched default. */
-.theme-options-trigger{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;border:1px solid #42536a;border-radius:10px;background:#0a1928;color:#fff;padding:8px 10px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
-.theme-options-trigger:hover{border-color:var(--gold);color:var(--gold)}
+/* Large, easy-to-spot Theme button: round palette icon beside the label. */
+.theme-options-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:46px;border:2px solid #54f58b;border-radius:999px;background:linear-gradient(135deg,#0c4729,#087a42);color:#fff;padding:7px 14px;font:inherit;font-size:14px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 2px #39ed7b22,0 4px 16px #00d66a44;text-shadow:0 1px 2px #0008}
+.theme-options-trigger:hover,.theme-options-trigger:focus-visible{border-color:#b4ffca;background:linear-gradient(135deg,#126b3d,#0a9853);color:#fff;outline:2px solid #8cffad;outline-offset:2px}
+.theme-trigger-icon{display:grid;place-items:center;width:29px;height:29px;flex:none;border:1px solid #ffffff9c;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff7b0,#ffbd37 45%,#9b4dff 100%);font-size:17px;line-height:1;text-shadow:none}
+.theme-trigger-label{display:inline-block;font-size:14px;line-height:1}
 .theme-options-panel{position:fixed;z-index:1200;top:78px;right:4%;width:min(270px,92vw);padding:12px;border:1px solid #42536a;border-radius:15px;background:#071321;color:#fff;box-shadow:0 18px 45px #000b}
 .theme-options-panel[hidden]{display:none!important}
 .theme-options-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 3px 9px;border-bottom:1px solid #263d55;margin-bottom:7px}
@@ -408,7 +411,7 @@ body.desktop-advisory-open{overflow:hidden}
 .theme-check{margin-left:auto;opacity:0;color:#7fffc6;font-weight:900}.theme-choice.is-selected .theme-check{opacity:1}
 .theme-swatch{width:22px;height:22px;flex:none;border:1px solid #ffffff55;border-radius:7px}.swatch-original{background:linear-gradient(135deg,#101020,#16263a,#ffd33d)}.swatch-neon{background:linear-gradient(135deg,#050b12,#00e5ff,#baff00)}.swatch-purple{background:linear-gradient(135deg,#10091e,#9b4dff,#f05cff)}.swatch-blue{background:linear-gradient(135deg,#061326,#087cff,#66e5ff)}.swatch-green{background:linear-gradient(135deg,#03120a,#00b85a,#b2ff59)}.swatch-black{background:linear-gradient(135deg,#000,#252525,#777)}
 @media(min-width:701px){.header nav{order:2}.header-search-toggle{order:3}.theme-options-trigger{order:4}}
-@media(max-width:700px){.theme-options-trigger{order:4;padding:7px 8px;font-size:10px}.theme-options-trigger span{display:none}.theme-options-panel{top:76px;right:3%}}
+@media(max-width:700px){.theme-options-trigger{order:4;min-height:42px;padding:6px 9px;gap:6px;font-size:12px;border-radius:999px}.theme-trigger-icon{width:26px;height:26px;font-size:15px}.theme-trigger-label{font-size:12px}.theme-options-panel{top:76px;right:3%}}
 
 /* Alternative palettes recolor surfaces only; spacing, layout and card dimensions stay unchanged. */
 html[data-theme="dark-neon"]{--gold:#00f0ff;--bg:#050b12;--panel:#071722;--panel2:#0b2630;--line:#07566a;--text:#e8ffff;--muted:#8dbfc7}
