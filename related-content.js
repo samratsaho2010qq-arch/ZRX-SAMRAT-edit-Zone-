@@ -8,7 +8,7 @@
     try {
       const data=[];
       const load=async(path,cat)=>{try{const r=await fetch(asset(path));if(r.ok){const a=await r.json();a.forEach((x,i)=>data.push({cat,title:x.title||'Template',url:cat==='prompts'?asset(x.file?.startsWith('prompts/')?x.file:'prompts/'+x.file):asset('template-detail.html?category='+cat+'&index='+i)}));}}catch{}};
-      await Promise.all([load('prompts/manifest.json','prompts'),load('capcut/manifest.json','capcut'),load('tzone/manifest.json','tzone')]);
+      await Promise.all([load('prompts/manifest.json','prompts'),load('capcut/manifest.json','capcut')]);
       try { const vr=await fetch(asset('assets/vn/manifest.json')); if(vr.ok){const files=await vr.json();files.filter(n=>/[-_]preview\.(png|jpe?g|webp|gif)$/i.test(n)).forEach(n=>{const title=n.replace(/\.[^.]+$/,'').replace(/[-_]preview$/i,'');data.push({cat:'vn',title:title.replace(/[-_]/g,' '),url:asset('vn-template.html?template='+encodeURIComponent(title))});});}} catch {}
       data.push({cat:'codes',title:'Drone View Editing Code',url:asset('code-template.html?text=droneview.txt')});
       const related=data.filter(x=>x.cat===current||current==='prompts').filter(x=>new URL(x.url,location.href).href!==location.href).slice(0,4);

@@ -108,22 +108,15 @@
       .studio-socials a { min-height:48px; }
     }
 
-    /* ZRX SAMRAT T-Zone access */
-    .tzone-top{display:inline-flex;align-items:center;gap:7px;margin-left:10px;padding:9px 13px;border:1px solid #28e0a0;border-radius:999px;background:linear-gradient(120deg,#073d32,#102a39);color:#eafff7;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.5px;box-shadow:0 0 12px rgba(32,224,160,.22);white-space:nowrap;transition:.2s}
-    .tzone-top:hover,.tzone-main-btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(32,224,160,.42)}
+    /* ZRX SAMRAT T-Zone social introduction */
     .tzone-card{margin:28px 0 18px;padding:clamp(20px,4vw,34px);border:1px solid rgba(40,224,160,.65);border-radius:22px;background:radial-gradient(circle at 15% 10%,rgba(24,190,137,.2),transparent 38%),linear-gradient(125deg,#071c20,#101a32 65%,#101a24);box-shadow:0 0 24px rgba(24,190,137,.13);text-align:center}
     .tzone-card .tz-kicker{color:#64efbd;font-size:11px;font-weight:900;letter-spacing:2px}
     .tzone-card h2{margin:8px 0;color:#fff;font-size:clamp(23px,4vw,34px)}
     .tzone-card p{max-width:680px;margin:8px auto 18px;color:#c5d7d3;line-height:1.8}
-    .tzone-main-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 25px;border-radius:999px;background:linear-gradient(100deg,#12a879,#087c70);border:1px solid #69ffd0;color:white;text-decoration:none;font-weight:900;letter-spacing:.5px;box-shadow:0 0 18px rgba(32,224,160,.25);transition:.2s}
-    .tzone-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,5,12,.78);backdrop-filter:blur(8px)}
-    .tzone-modal.open{display:flex}.tzone-dialog{position:relative;width:min(100%,520px);padding:26px;border:1px solid #32dba4;border-radius:22px;background:linear-gradient(145deg,#071d20,#101a31);color:#fff;box-shadow:0 0 35px rgba(32,224,160,.2);text-align:center}
-    .tzone-close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:#fff;font-size:27px;cursor:pointer}
-    .tzone-dialog h2{color:#66edbd;margin:8px 0}.tzone-dialog p{color:#c6d6d4;line-height:1.7}
     .tzone-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
     .tzone-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px;border-radius:12px;color:#fff;text-decoration:none;font-weight:800;font-size:13px}
-    .tzone-links .tz-ig{background:linear-gradient(110deg,#ff9a20,#e60072,#7928ca)}.tzone-links .tz-yt{background:linear-gradient(110deg,#ff4242,#c90019)}.tzone-links .tz-mail{background:linear-gradient(110deg,#167d9c,#1555a8)}
-    @media(max-width:700px){.tzone-top{margin:8px 0 0}.tzone-links{grid-template-columns:1fr}.tzone-dialog{padding:23px 17px}}
+    .tzone-links .tz-ig{background:linear-gradient(110deg,#ff9a20,#e60072,#7928ca)}.tzone-links .tz-yt{background:linear-gradient(110deg,#ff4242,#c90019)}
+    @media(max-width:700px){.tzone-links{grid-template-columns:1fr}}
   </style>
 </head>
 
@@ -146,15 +139,23 @@
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
     <a href="#capcut-section">CapCut Templates</a>
-    <a href="./tzone.html">ZRX SAMRAT T-Zone ↗</a>
     <a href="#saved-posts">Saved Posts</a>
-    <button type="button" class="nav-theme-toggle" id="theme-toggle">☼ Dark / Light Mode</button>
   </nav>
+  <button class="theme-options-trigger" id="theme-options-trigger" type="button" aria-label="Theme Options" aria-expanded="false" aria-controls="theme-options-panel">◐ <span>Theme</span></button>
 
-  <a class="tzone-top" href="#tzone-section">✦ T-ZONE ↗</a>
 
   
 </header>
+
+<div class="theme-options-panel" id="theme-options-panel" hidden aria-label="Theme Options">
+  <div class="theme-options-heading"><strong>Choose a Theme</strong><button type="button" id="theme-options-close" aria-label="Close theme options">×</button></div>
+  <button type="button" class="theme-choice" data-theme-choice="original"><span class="theme-swatch swatch-original"></span><span>Original Theme</span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button type="button" class="theme-choice" data-theme-choice="dark-neon"><span class="theme-swatch swatch-neon"></span><span>Dark Neon</span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button type="button" class="theme-choice" data-theme-choice="purple-glow"><span class="theme-swatch swatch-purple"></span><span>Purple Glow</span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button type="button" class="theme-choice" data-theme-choice="blue-cyber"><span class="theme-swatch swatch-blue"></span><span>Blue Cyber</span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button type="button" class="theme-choice" data-theme-choice="green-matrix"><span class="theme-swatch swatch-green"></span><span>Green Matrix</span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button type="button" class="theme-choice" data-theme-choice="minimal-black"><span class="theme-swatch swatch-black"></span><span>Minimal Black</span><span class="theme-check" aria-hidden="true">✓</span></button>
+</div>
 
 <!-- Compact Desktop Mode advisory: English only -->
 <div class="desktop-advisory" id="desktop-advisory" role="dialog" aria-modal="true" aria-labelledby="desktop-advisory-title" aria-hidden="true">
@@ -204,9 +205,9 @@
 <section class="site-search-section" aria-labelledby="site-search-title">
   <div class="site-search-heading"><span>⌕</span><div><h2 id="site-search-title">ওয়েবসাইটে খুঁজুন</h2><p>Photo Editing, AI Prompts, Codes ও VN Templates সহজে খুঁজে নিন।</p></div></div>
   <label class="site-search-box" for="site-search-input"><span aria-hidden="true">⌕</span><input id="site-search-input" type="search" placeholder="যেমন: cinematic, VN, double exposure…" autocomplete="off"><button id="site-search-clear" type="button" aria-label="Clear search">×</button></label>
-  <div class="advanced-search-tools"><select id="search-category" aria-label="Filter category"><option value="all">সব বিভাগ</option><option value="prompts">Photo Editing Prompts</option><option value="codes">Photo Editing Codes</option><option value="vn">VN Templates</option><option value="capcut">CapCut Templates</option><option value="tzone">T-Zone Templates</option></select><select id="search-sort" aria-label="Sort posts"><option value="newest">সর্বশেষ আগে</option><option value="oldest">পুরোনো আগে</option><option value="title">নাম অনুযায়ী</option></select></div>
+  <div class="advanced-search-tools"><select id="search-category" aria-label="Filter category"><option value="all">সব বিভাগ</option><option value="prompts">Photo Editing Prompts</option><option value="codes">Photo Editing Codes</option><option value="vn">VN Templates</option><option value="capcut">CapCut Templates</option></select><select id="search-sort" aria-label="Sort posts"><option value="newest">সর্বশেষ আগে</option><option value="oldest">পুরোনো আগে</option><option value="title">নাম অনুযায়ী</option></select></div>
   <p id="site-search-status" class="site-search-status" aria-live="polite">কোনো কিছু খুঁজতে উপরের বক্সে লিখুন।</p>
-  <div class="search-shortcuts"><a href="./all-prompts.html">✦ AI Prompts</a><a href="./all-codes.html">▣ Photo Codes</a><a href="./all-vn.html">▶ VN Templates</a><a href="./all-capcut.html">✦ CapCut</a><a href="./tzone.html">T-Zone</a><a href="#gallery-grid">▧ Gallery</a></div>
+  <div class="search-shortcuts"><a href="./all-prompts.html">✦ AI Prompts</a><a href="./all-codes.html">▣ Photo Codes</a><a href="./all-vn.html">▶ VN Templates</a><a href="./all-capcut.html">✦ CapCut</a><a href="#gallery-grid">▧ Gallery</a></div>
 </section>
 
 <section class="cards" aria-label="Main features">
@@ -298,10 +299,7 @@
   <div id="capcut-gallery" class="vn-gallery"><div class="loading">Loading CapCut templates…</div></div>
 </section>
 
-<section class="vn-section" id="tzone-preview-section">
-  <div class="vn-heading"><div><span>✦</span><h2>Latest ZRX SAMRAT T-Zone Templates</h2></div><a href="./tzone.html" class="view-all">Visit T-Zone →</a></div>
-  <div id="tzone-gallery" class="vn-gallery"><div class="loading">Loading T-Zone templates…</div></div>
-</section>
+
 
 <section class="saved-section" id="saved-posts" hidden>
   <div class="vn-heading"><div><span>★</span><h2>Saved Posts</h2><p>এই ডিভাইসে সেভ করা পোস্টগুলো।</p></div><button id="clear-saved" type="button" class="small-action">Clear Saved</button></div>
@@ -312,8 +310,7 @@
 <section class="tzone-card" id="tzone-section">
   <span class="tz-kicker">A PART OF ZRX SAMRAT</span>
   <h2>✦ ZRX SAMRAT T-Zone</h2>
-  <p>Your Editing Resources, All in One Zone! Green Screen Templates, Lyrics Videos, Overlay Videos, Effects ও Animation—এডিটিংকে আরও সহজ করতে প্রয়োজনীয় রিসোর্স খুঁজে নিন আমাদের T-Zone-এ।</p>
-  <a class="tzone-main-btn" href="./tzone.html">VISIT T-ZONE <span>↗</span></a>
+  <p>Follow ZRX SAMRAT T-Zone for editing updates, creative videos and new content.</p>
   <div class="tzone-links" aria-label="ZRX SAMRAT T-Zone social media">
     <a class="tz-ig" href="https://www.instagram.com/zrx_samrat_tzone?jplx=Ym0xaDk4cTZldDM0" target="_blank" rel="noopener noreferrer" aria-label="ZRX SAMRAT T-Zone Instagram">◎ Instagram</a>
     <a class="tz-yt" href="https://www.youtube.com/@ZRXSAMRATT-Zone" target="_blank" rel="noopener noreferrer" aria-label="ZRX SAMRAT T-Zone YouTube">▶ YouTube</a>
@@ -411,21 +408,6 @@
   });
 })();
 </script>
-
-<script>
-(function(){
- const modal=document.getElementById('tzone-modal');
- const open=document.getElementById('open-tzone');
- const close=document.getElementById('close-tzone');
- if(!modal||!open||!close)return;
- function show(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
- function hide(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
- open.addEventListener('click',show);close.addEventListener('click',hide);
- modal.addEventListener('click',e=>{if(e.target===modal)hide();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
-})();
-</script>
-
 
 <script>
 (() => {

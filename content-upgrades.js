@@ -62,7 +62,6 @@
       textFiles.filter(f=>f.type==='file'&&/\.txt$/i.test(f.name)&&!imageSlugs.has(toSlug(f.name))).forEach(f=>posts.push({category:'codes',label:'PHOTO EDITING CODE',title:f.name.replace(/\.txt$/i,'').replace(/[-_]/g,' '),url:'./'+toSlug(f.name),slug:f.name,action:'View Code →'}));
     } catch {}
     try { let a=[]; try { a=await json('./templates.json'); } catch { a=await json('./capcut/manifest.json'); } a.forEach((x,i)=>posts.push({category:'capcut',label:'CAPCUT TEMPLATE',title:x.title||'CapCut Template',image:x.image?(x.image.startsWith('http')?x.image:'./'+x.image.replace(/^\//,'')):'',url:'./template-detail.html?category=capcut&index='+i,slug:String(i),templateUrl:x.templateUrl,downloadUrl:x.downloadUrl,action:'Use This Template →',order:i})); } catch {}
-    try { const a=await json('./tzone/manifest.json'); a.forEach((x,i)=>posts.push({category:'tzone',label:'ZRX SAMRAT T-ZONE',title:x.title||'T-Zone Template',image:x.image?'./tzone/'+x.image.replace(/^\//,''):'',url:'./template-detail.html?category=tzone&index='+i,slug:String(i),instagramUrl:x.instagramUrl,downloadUrl:x.downloadUrl,action:'View T-Zone Template →',order:i})); } catch {}
     return posts;
   }
   function byNewest(posts){return posts.slice().sort((a,b)=>{const da=Date.parse(a.createdAt)||0,db=Date.parse(b.createdAt)||0;return db-da || (b.order??0)-(a.order??0) || b.title.localeCompare(a.title);});}
@@ -85,8 +84,32 @@
     if(sorted.length<8){const note=document.createElement('span');note.className='trending-note';note.textContent=`এখন ${sorted.length}টি বাস্তব পোস্ট পাওয়া গেছে; আরও পোস্ট যোগ হলে ৮টি বা তার বেশি দেখাবে।`;box.appendChild(note);}
   }
   function renderPersonalLists(){const bookmarks=safeRead('zrx_bookmarks',[]);const sec=$('#saved-posts'),box=$('#saved-gallery');if(!sec||!box)return;sec.hidden=!bookmarks.length;box.innerHTML='';bookmarks.slice(0,4).forEach(x=>{const p=x.category?x:allPosts.find(q=>postKey(q)===x.key);if(p)box.appendChild(makePostCard(p));});}
-  function setupSearch(){const input=$('#site-search-input'),category=$('#search-category'),sort=$('#search-sort'),status=$('#site-search-status');if(!input)return;const apply=()=>{const q=input.value.trim().toLowerCase(),cat=category?.value||'all';let visible=0;document.querySelectorAll('.post-card').forEach(c=>{const ok=(!q||(c.dataset.search||'').includes(q))&&(cat==='all'||c.dataset.category===cat);c.hidden=!ok;if(ok)visible++;});if(status)status.textContent=q||cat!=='all'?`${visible}টি পোস্ট পাওয়া গেছে।`:'নাম বা বিভাগ দিয়ে খুঁজুন।';};input.addEventListener('input',apply);category?.addEventListener('change',apply);sort?.addEventListener('change',()=>{const grids=['home-prompts','home-codes','vn-gallery','capcut-gallery','tzone-gallery'];grids.forEach(id=>{const box=$('#'+id);if(!box)return;const cards=[...box.children];cards.sort((a,b)=>sort.value==='title'?(a.dataset.title||'').localeCompare(b.dataset.title||''):sort.value==='oldest'?(Number(a.dataset.createdAt)||0)-(Number(b.dataset.createdAt)||0):(Number(b.dataset.createdAt)||0)-(Number(a.dataset.createdAt)||0));cards.forEach(c=>box.appendChild(c));});});$('#site-search-clear')?.addEventListener('click',()=>{input.value='';if(category)category.value='all';apply();input.focus();});}
-  function setupHeader(){const toggle=$('#header-search-toggle'),section=$('.site-search-section');toggle?.addEventListener('click',()=>{const open=section.classList.toggle('search-panel-open');toggle.setAttribute('aria-expanded',String(open));if(open)$('#site-search-input')?.focus();});const theme=$('#theme-toggle');const setTheme=t=>{document.documentElement.dataset.theme=t;safeWrite('zrx_theme',t);if(theme)theme.textContent=t==='light'?'☾ Dark Mode':'☼ Light Mode';};setTheme(localStorage.getItem('zrx_theme')||'dark');theme?.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));}
+  function setupSearch(){const input=$('#site-search-input'),category=$('#search-category'),sort=$('#search-sort'),status=$('#site-search-status');if(!input)return;const apply=()=>{const q=input.value.trim().toLowerCase(),cat=category?.value||'all';let visible=0;document.querySelectorAll('.post-card').forEach(c=>{const ok=(!q||(c.dataset.search||'').includes(q))&&(cat==='all'||c.dataset.category===cat);c.hidden=!ok;if(ok)visible++;});if(status)status.textContent=q||cat!=='all'?`${visible}টি পোস্ট পাওয়া গেছে।`:'নাম বা বিভাগ দিয়ে খুঁজুন।';};input.addEventListener('input',apply);category?.addEventListener('change',apply);sort?.addEventListener('change',()=>{const grids=['home-prompts','home-codes','vn-gallery','capcut-gallery'];grids.forEach(id=>{const box=$('#'+id);if(!box)return;const cards=[...box.children];cards.sort((a,b)=>sort.value==='title'?(a.dataset.title||'').localeCompare(b.dataset.title||''):sort.value==='oldest'?(Number(a.dataset.createdAt)||0)-(Number(b.dataset.createdAt)||0):(Number(b.dataset.createdAt)||0)-(Number(a.dataset.createdAt)||0));cards.forEach(c=>box.appendChild(c));});});$('#site-search-clear')?.addEventListener('click',()=>{input.value='';if(category)category.value='all';apply();input.focus();});}
+  function setupHeader(){
+    const toggle=$('#header-search-toggle'),section=$('.site-search-section');
+    toggle?.addEventListener('click',()=>{const open=section.classList.toggle('search-panel-open');toggle.setAttribute('aria-expanded',String(open));if(open)$('#site-search-input')?.focus();});
+    const trigger=$('#theme-options-trigger'),panel=$('#theme-options-panel'),close=$('#theme-options-close');
+    const validThemes=['original','dark-neon','purple-glow','blue-cyber','green-matrix','minimal-black'];
+    const applyTheme=(theme,save=true)=>{
+      const selected=validThemes.includes(theme)?theme:'original';
+      if(selected==='original')document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.dataset.theme=selected;
+      if(save){try{localStorage.setItem('zrx_theme_v2',selected);}catch{}}
+      panel?.querySelectorAll('[data-theme-choice]').forEach(button=>{
+        const active=button.dataset.themeChoice===selected;
+        button.classList.toggle('is-selected',active);
+        button.setAttribute('aria-pressed',String(active));
+      });
+    };
+    let saved='original';try{saved=localStorage.getItem('zrx_theme_v2')||'original';}catch{}
+    applyTheme(saved,false);
+    const closePanel=()=>{if(panel)panel.hidden=true;trigger?.setAttribute('aria-expanded','false');};
+    trigger?.addEventListener('click',()=>{if(!panel)return;const open=panel.hidden;panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));});
+    close?.addEventListener('click',closePanel);
+    panel?.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>{applyTheme(button.dataset.themeChoice);closePanel();}));
+    document.addEventListener('click',event=>{if(panel&&!panel.hidden&&!panel.contains(event.target)&&!trigger?.contains(event.target))closePanel();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closePanel();});
+  }
   function setupBackToTop(){let b=document.getElementById('back-to-top');if(!b){b=document.createElement('button');b.id='back-to-top';b.type='button';b.textContent='↑';b.setAttribute('aria-label','Back to top');document.body.appendChild(b);b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}const update=()=>b.classList.toggle('visible',window.scrollY>450);window.addEventListener('scroll',update,{passive:true});update();}
   function setupBrokenLinkReport(){const check=()=>{document.querySelectorAll('a[href],img[src]').forEach(el=>{const raw=el.getAttribute(el.tagName==='IMG'?'src':'href');if(!raw||/^(https?:|mailto:|tel:|#|data:|javascript:)/i.test(raw))return;const url=new URL(raw,location.href);if(url.origin!==location.origin)return; if(el.tagName==='IMG')el.addEventListener('error',()=>el.classList.add('asset-broken'),{once:true});});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else check();}
   async function init(){setupHeader();setupBackToTop();setupBrokenLinkReport();allPosts=byNewest(await getPosts());
@@ -95,7 +118,6 @@
     renderGrid('home-codes',allPosts.filter(p=>p.category==='codes').slice(0,2));
     renderGrid('vn-gallery',allPosts.filter(p=>p.category==='vn').slice(0,4));
     renderGrid('capcut-gallery',allPosts.filter(p=>p.category==='capcut').slice(0,2));
-    renderGrid('tzone-gallery',allPosts.filter(p=>p.category==='tzone').slice(0,3));
     // Keep the homepage sections in sync with the latest-post limits.
     renderPersonalLists();setupSearch();$('#clear-saved')?.addEventListener('click',()=>{safeWrite('zrx_bookmarks',[]);renderPersonalLists();notify('Saved posts cleared');});
   }
