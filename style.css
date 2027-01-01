@@ -439,3 +439,41 @@ html[data-theme] .theme-options-panel{background:var(--panel)!important;color:va
 html[data-theme] .theme-options-trigger{background:var(--panel2);color:var(--text);border-color:var(--line)}
 html[data-theme] .theme-choice:hover,html[data-theme] .theme-choice.is-selected{background:var(--panel2);border-color:var(--gold)}
 
+
+
+/* Header tools layout: keep Search and Theme together and fully visible. */
+.header{gap:clamp(8px,1.2vw,16px);padding-left:clamp(12px,2.5vw,4%);padding-right:clamp(12px,2.5vw,4%)}
+.header nav{min-width:0;gap:clamp(7px,1.15vw,18px);overflow:hidden}
+.header nav a{flex:none;font-size:clamp(9px,.95vw,12px)}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:none;margin-left:auto;white-space:nowrap}
+.header-search-toggle{display:grid!important;place-items:center;width:46px;height:46px;min-width:46px;padding:0!important;border:1px solid rgba(120,235,190,.55)!important;border-radius:50%!important;background:rgba(7,35,27,.92)!important;color:#effff7!important;font-size:34px!important;line-height:1!important;box-shadow:0 0 12px rgba(25,220,130,.14)}
+.header-search-toggle:hover,.header-search-toggle:focus-visible{border-color:#8dffb4!important;outline:2px solid rgba(141,255,180,.65);outline-offset:2px}
+.theme-options-trigger{min-width:104px;min-height:46px;padding:6px 13px;gap:7px}
+.theme-trigger-icon{width:30px;height:30px;font-size:17px}
+.theme-trigger-label{font-size:14px}
+@media(min-width:701px){.header nav{order:2}.header-actions{order:3}.header-search-toggle{order:1}.theme-options-trigger{order:2}}
+@media(max-width:700px){
+  .header{gap:5px;padding-left:10px;padding-right:10px}
+  .brand{order:1;min-width:0;gap:6px;margin-right:auto}
+  .brand img{width:39px;height:39px;flex:none}
+  .brand strong{font-size:11px}.brand small{font-size:10px}
+  .hamburger{order:2;flex:none;font-size:25px;padding:5px 6px}
+  .header nav{order:3}
+  .header-actions{order:4;gap:6px;margin-left:0;flex:none}
+  .header-search-toggle{width:40px;height:40px;min-width:40px;font-size:30px!important}
+  .theme-options-trigger{min-width:82px;min-height:40px;padding:5px 8px;gap:5px}
+  .theme-trigger-icon{width:25px;height:25px;font-size:15px}
+  .theme-trigger-label{font-size:12px}
+  .theme-options-panel{top:76px;right:10px;width:min(270px,calc(100vw - 20px))}
+}
+@media(max-width:360px){
+  .header{padding-left:7px;padding-right:7px;gap:3px}
+  .brand img{width:35px;height:35px}
+  .brand strong{font-size:10px}.brand small{font-size:9px}
+  .hamburger{font-size:23px;padding-left:4px;padding-right:4px}
+  .header-actions{gap:4px}
+  .header-search-toggle{width:37px;height:37px;min-width:37px;font-size:28px!important}
+  .theme-options-trigger{min-width:76px;min-height:37px;padding:4px 6px;gap:4px}
+  .theme-trigger-icon{width:23px;height:23px;font-size:14px}
+  .theme-trigger-label{font-size:11px}
+}
