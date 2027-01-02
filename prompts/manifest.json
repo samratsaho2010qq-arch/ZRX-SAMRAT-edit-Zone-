@@ -1,3 +1,4 @@
+
 [
   {
     "title": "Before & After Background Editing",
@@ -19,5 +20,12 @@
     "description": "নিজের ছবি দিয়ে সমুদ্রের সূর্যাস্তের ব্যাকগ্রাউন্ডে Cinematic New Year 2027 Poster তৈরি করুন।",
     "file": "2027-new-beginning.html",
     "image": "prompts/2027-New-Beginning.png"
+  },
+  {
+    "title": "Winter Morning Photo Editing",
+    "category": "AI Photo Editing • Winter Morning",
+    "description": "নিজের ছবি দিয়ে সুন্দর cinematic Winter Morning portrait তৈরি করুন। তিনটি ডিজাইনের Master Prompt কপি করুন।",
+    "file": "prompts/winter-morning.html",
+    "image": "prompts/winter-morning-cover.jpg"
   }
 ]
